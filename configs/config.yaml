@@ -1,0 +1,54 @@
+# Trajectory Prediction Configuration
+
+# Model Configuration
+model:
+  d_model: 256                    # Model dimension
+  n_heads: 8                      # Number of attention heads
+  n_encoder_layers: 4             # Number of encoder layers
+  n_decoder_layers: 4             # Number of decoder layers
+  dropout: 0.1                    # Dropout rate
+  n_modes: 6                      # Number of trajectory modes (K)
+  max_agents: 32                  # Maximum number of agents per scene
+  
+# Data Configuration
+data:
+  history_length: 4               # Historical timesteps (2 seconds at 2Hz)
+  future_length: 12               # Future timesteps (6 seconds at 2Hz)
+  dt: 0.5                         # Time interval between timesteps (seconds)
+  num_train_scenarios: 1000       # Number of training scenarios
+  num_val_scenarios: 200          # Number of validation scenarios
+  num_test_scenarios: 200         # Number of test scenarios
+  num_agents_range: [3, 10]       # Range of agents per scenario
+  scene_size: 50.0                # Scene size (meters)
+  agent_types: ['vehicle', 'pedestrian', 'cyclist']
+  
+# Training Configuration
+training:
+  batch_size: 32                  # Batch size
+  num_epochs: 100                 # Number of training epochs
+  learning_rate: 0.0001           # Initial learning rate
+  weight_decay: 0.0001            # Weight decay (L2 regularization)
+  grad_clip: 1.0                  # Gradient clipping threshold
+  warmup_epochs: 5                # Learning rate warmup epochs
+  scheduler: 'cosine'             # LR scheduler: 'cosine', 'step', 'plateau'
+  num_workers: 4                  # Number of data loader workers
+  save_interval: 10               # Save checkpoint every N epochs
+  val_interval: 5                 # Validate every N epochs
+  log_interval: 10                # Log every N batches
+  
+# Evaluation Configuration
+evaluation:
+  metrics: ['minADE', 'minFDE', 'MissRate', 'ADE', 'FDE']
+  miss_threshold: 2.0             # Miss rate threshold (meters)
+  visualize_samples: 20           # Number of samples to visualize
+  
+# Paths
+paths:
+  data_dir: './data/processed'
+  checkpoint_dir: './checkpoints'
+  log_dir: './logs'
+  results_dir: './results'
+  
+# Device
+device: 'cuda'                    # 'cuda' or 'cpu'
+seed: 42                          # Random seed for reproducibility
